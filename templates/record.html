@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}تسجيل المحاضرة{% endblock %}
+{% block content %}
+<section class="card rec" id="recorder" data-state="idle"
+         data-process-url="{{ url_for('lecture_process', lecture_id=lecture.id) }}"
+         data-summary-url="{{ url_for('lecture_summary', lecture_id=lecture.id) }}">
+  <header class="rec-head">
+    <div>
+      <h1>{{ lecture.title }}</h1>
+      <p class="muted">{{ lecture.subject }}</p>
+    </div>
+    <div class="lec-meta">
+      <code class="code" dir="ltr">{{ lecture.code }}</code>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ lecture.code }}">نسخ الرمز</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ url_for('student_summary', code=lecture.code, _external=True) }}">نسخ رابط الطالب</button>
+    </div>
+  </header>
+
+  {% if lecture.status == 'done' %}
+  <p class="notice">هذه المحاضرة لها ملخص سابق، وسيُستبدل بالجديد بعد المعالجة.</p>
+  {% endif %}
+
+  <div class="rec-stage" id="stage">
+    <div class="pulse">
+      <span></span><span></span><span></span>
+      <div class="mic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    </div>
+    <canvas id="viz" height="70" aria-hidden="true"></canvas>
+    <div class="timer" id="timer" dir="ltr">00:00</div>
+    <p class="muted" id="hint">اضغط «ابدأ التسجيل» وتحدّث بصوت واضح قرب الميكروفون.</p>
+  </div>
+
+  <div class="rec-actions">
+    <button class="btn" id="startBtn" type="button">ابدأ التسجيل</button>
+    <button class="btn btn-danger" id="stopBtn" type="button" hidden>إيقاف التسجيل</button>
+    <div class="review" id="review" hidden>
+      <audio id="preview" controls></audio>
+      <div class="row">
+        <button class="btn" id="saveBtn" type="button">حفظ وتلخيص</button>
+        <button class="btn btn-ghost" id="redoBtn" type="button">إعادة التسجيل</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="processing" id="processing" hidden>
+    <ol class="stepper" id="stepper">
+      <li data-step="1">جاري رفع الصوت</li>
+      <li data-step="2">جاري التحويل إلى نص</li>
+      <li data-step="3">جاري التلخيص</li>
+      <li data-step="4">اكتمل</li>
+    </ol>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="skeleton"><i></i><i></i><i></i></div>
+    <div class="row" id="retryRow" hidden>
+      <button class="btn" id="retryBtn" type="button">إعادة المحاولة</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/recorder.js') }}"></script>{% endblock %}
