@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="kicker">منصة أكاديمية لتلخيص المحاضرات</span>
+  <h1>من صوت المحاضرة<br>إلى ملخص جاهز للمذاكرة</h1>
+  <p>الدكتور يسجّل محاضرته من المتصفح، ومِحبرة يفرّغها ويلخّصها بالعربية مع الإبقاء على المصطلحات الإنجليزية كما وردت.</p>
+</section>
+
+<section class="features">
+  <article class="card feature">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+    <h3>تسجيل من المتصفح</h3>
+    <p>بلا برامج ولا تجهيزات؛ الميكروفون يكفي، والتسجيل يضغط تلقائياً ليتسع لمحاضرة كاملة.</p>
+  </article>
+  <article class="card feature">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>
+    <h3>تفريغ عربي دقيق</h3>
+    <p>تحويل الصوت إلى نص عربي مع معالجة المحاضرات الطويلة مقطعاً مقطعاً.</p>
+  </article>
+  <article class="card feature">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.9L19 9l-3.6 3.4.9 5.1L12 15l-4.3 2.5.9-5.1L5 9l4.8-1.1L12 3z"/></svg></span>
+    <h3>ملخص منظّم</h3>
+    <p>أفكار أساسية وملخص مرتب يتبع تسلسل المحاضرة، جاهز للطباعة أو الحفظ PDF.</p>
+  </article>
+</section>
+
+<section class="paths">
+  <article class="card path">
+    <h2><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>أنا دكتور</h2>
+    <p>أنشئ محاضرة، سجّل صوتك، وشارك رمز الدخول مع طلابك.</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('login') }}">تسجيل الدخول</a>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">حساب جديد</a>
+    </div>
+  </article>
+
+  <article class="card path">
+    <h2><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/></svg></span>أنا طالب</h2>
+    <p>اكتب الرمز الذي أعطاك إياه الدكتور لتقرأ الملخص. لا حاجة لحساب.</p>
+    <form action="{{ url_for('student_join') }}" method="post" class="code-form">
+      <input class="code-input" name="code" maxlength="6" placeholder="A7K2QX" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" required aria-label="رمز المحاضرة">
+      <button class="btn" type="submit">عرض الملخص</button>
+    </form>
+  </article>
+</section>
+{% endblock %}
