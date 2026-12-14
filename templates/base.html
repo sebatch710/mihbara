@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}مِحبرة{% endblock %} — مِحبرة</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="nav no-print">
+  <div class="nav-inner">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3.5l2.5 3.5V19a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9L9 6.5V3z"/><path d="M9 3h6"/><path d="M7 14h10"/></svg></span>
+      <span><b>مِحبرة</b><small>ملخصات المحاضرات</small></span>
+    </a>
+    <nav>
+      {% if user %}
+      <a href="{{ url_for('dashboard') }}">لوحة التحكم</a>
+      <a href="{{ url_for('logout') }}">خروج</a>
+      {% else %}
+      <a href="{{ url_for('login') }}">دخول الدكتور</a>
+      <a class="btn btn-sm" href="{{ url_for('register') }}">إنشاء حساب</a>
+      {% endif %}
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="page">{% block content %}{% endblock %}</main>
+
+<footer class="footer no-print">مِحبرة — من صوت المحاضرة إلى المعرفة · نسخة تجريبية</footer>
+
+<div id="toasts" class="toasts no-print" aria-live="polite"></div>
+{% set msgs = get_flashed_messages(with_categories=true) %}
+<div id="flash-data" hidden data-messages='{{ msgs|tojson }}'></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
