@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}تعيين كلمة مرور جديدة{% endblock %}
+{% block content %}
+<section class="card auth">
+  <div class="auth-head">
+    <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+    <h1>تعيين كلمة مرور جديدة</h1>
+    <p>أدخل الرمز الذي وصل بريدك، ثم اختر كلمة مرور جديدة. الرمز صالح 15 دقيقة.</p>
+  </div>
+  <form method="post" class="form">
+    <label>البريد الإلكتروني<input type="email" name="email" value="{{ email or '' }}" required autocomplete="email" dir="ltr"></label>
+    <label>رمز الاستعادة
+      <input type="text" name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+             autocomplete="one-time-code" dir="ltr" style="letter-spacing:.4em;text-align:center;font-weight:700">
+      <span class="hint">6 أرقام وصلتك في البريد.</span>
+    </label>
+    <label>كلمة المرور الجديدة
+      <input type="password" name="password" id="pw" required minlength="8" autocomplete="new-password" dir="ltr">
+    </label>
+    <div class="strength" id="strength" data-for="pw"><div class="bar"><i></i></div><small>8 أحرف على الأقل</small></div>
+    <button class="btn btn-block" type="submit">تعيين كلمة المرور</button>
+    <div class="form-foot">
+      <a href="{{ url_for('forgot') }}">لم يصلك الرمز؟ أعد الإرسال</a>
+      <span class="muted"><a href="{{ url_for('login') }}">العودة لتسجيل الدخول</a></span>
+    </div>
+  </form>
+</section>
+{% endblock %}
