@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}إنشاء حساب{% endblock %}
+{% block content %}
+<section class="card auth">
+  <div class="auth-head">
+    <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3.5l2.5 3.5V19a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9L9 6.5V3z"/><path d="M9 3h6"/><path d="M7 14h10"/></svg></span>
+    <h1>إنشاء حساب دكتور</h1>
+    <p>حساب واحد يكفي لكل محاضراتك وملخصاتها.</p>
+  </div>
+  <form method="post" class="form">
+    <label>الاسم<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+    <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+    <label>كلمة المرور
+      <input type="password" name="password" id="pw" required minlength="8" autocomplete="new-password" dir="ltr">
+    </label>
+    {% if invite_required %}
+    <label>رمز الدعوة<input type="text" name="invite" required autocomplete="off" dir="ltr"></label>
+    {% endif %}
+    <div class="strength" id="strength" data-for="pw"><div class="bar"><i></i></div><small>8 أحرف على الأقل</small></div>
+    <button class="btn btn-block" type="submit">إنشاء الحساب</button>
+    <p class="muted center" style="margin:0">لديك حساب؟ <a href="{{ url_for('login') }}">سجّل الدخول</a></p>
+  </form>
+</section>
+{% endblock %}
