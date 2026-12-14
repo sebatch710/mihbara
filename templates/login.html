@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}دخول الدكتور{% endblock %}
+{% block content %}
+<section class="card auth">
+  <div class="auth-head">
+    <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3.5l2.5 3.5V19a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9L9 6.5V3z"/><path d="M9 3h6"/><path d="M7 14h10"/></svg></span>
+    <h1>دخول الدكتور</h1>
+    <p>أدخل بيانات حسابك للمتابعة إلى لوحة التحكم.</p>
+  </div>
+  <form method="post" class="form">
+    <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+    <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+    <button class="btn btn-block" type="submit">دخول</button>
+    <div class="form-foot">
+      <a href="{{ url_for('forgot') }}">نسيت كلمة السر؟</a>
+      <span class="muted">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حساباً</a></span>
+    </div>
+  </form>
+</section>
+{% endblock %}
