@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}لوحة التحكم{% endblock %}
+{% block content %}
+<div class="dash-head">
+  <div>
+    <h1>أهلاً {{ user.name }}</h1>
+    <p class="muted">هذه محاضراتك وملخصاتها في مكان واحد.</p>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="card stat">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+    <div><b>{{ stats.total }}</b><span>محاضرة</span></div>
+  </div>
+  <div class="card stat">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span>
+    <div><b>{{ stats.done }}</b><span>ملخص جاهز</span></div>
+  </div>
+  <div class="card stat">
+    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+    <div><b>{{ stats.views }}</b><span>مشاهدة من الطلاب</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">محاضرة جديدة</h2>
+  <form action="{{ url_for('lecture_create') }}" method="post" class="form inline-form">
+    <label>عنوان المحاضرة<input name="title" required maxlength="200"></label>
+    <label>اسم المادة<input name="subject" required maxlength="150"></label>
+    <button class="btn" type="submit">إنشاء وبدء التسجيل</button>
+  </form>
+</section>
+
+<h2 class="section-title">محاضراتي</h2>
+{% if not lectures %}
+  <div class="card empty">
+    <span class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+    <h3>لا توجد محاضرات بعد</h3>
+    <p>أول محاضرة تحتاج عنواناً واسم مادة فقط، والباقي علينا.</p>
+    <a class="btn" href="#" onclick="document.querySelector('[name=title]').focus();return false">أنشئ محاضرتك الأولى</a>
+  </div>
+{% else %}
+<section>
+  {% for l in lectures %}
+  <article class="card lec-row">
+    <div class="lec-main">
+      <h3>{{ l.title }}</h3>
+      <p class="muted">{{ l.subject }} · {{ l.created_at.strftime('%Y-%m-%d') }} · {{ l.views or 0 }} مشاهدة</p>
+    </div>
+    <div class="lec-meta">
+      <span class="badge {{ l.status }}">{{ {'new':'بلا تسجيل','transcribed':'قيد التلخيص','done':'جاهزة'}[l.status] }}</span>
+      <code class="code" dir="ltr">{{ l.code }}</code>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ l.code }}">نسخ الرمز</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ url_for('student_summary', code=l.code, _external=True) }}">نسخ رابط الطالب</button>
+    </div>
+    <div class="lec-actions">
+      <a class="btn btn-sm" href="{{ url_for('lecture_record', lecture_id=l.id) }}">{{ 'إعادة التسجيل' if l.status != 'new' else 'تسجيل' }}</a>
+      {% if l.status == 'done' %}<a class="btn btn-sm btn-ghost" href="{{ url_for('lecture_summary', lecture_id=l.id) }}">الملخص</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
