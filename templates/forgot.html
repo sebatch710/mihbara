@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}استعادة كلمة المرور{% endblock %}
+{% block content %}
+<section class="card auth">
+  <div class="auth-head">
+    <span class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+    <h1>استعادة كلمة المرور</h1>
+    <p>اكتب بريدك المسجّل وسنرسل إليه رمز استعادة مؤقتاً.</p>
+    {% if not mail_enabled %}<p class="muted" style="font-size:.82rem">تنبيه: إرسال البريد غير مفعّل في هذه النسخة التجريبية.</p>{% endif %}
+  </div>
+  <form method="post" class="form">
+    <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+    <button class="btn btn-block" type="submit">إرسال رمز الاستعادة</button>
+    <div class="form-foot">
+      <a href="{{ url_for('login') }}">العودة لتسجيل الدخول</a>
+      <span class="muted">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حساباً</a></span>
+    </div>
+  </form>
+</section>
+{% endblock %}
