@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ lecture.title }}{% endblock %}
+{% block content %}
+{% if lecture.status != 'done' %}
+<section class="card empty">
+  <h2>{{ lecture.title }}</h2>
+  <p>{% if is_owner %}لم يكتمل الملخص بعد. سجّل المحاضرة لتوليده.{% else %}الدكتور لم ينشر ملخص هذه المحاضرة بعد. جرّب لاحقاً.{% endif %}</p>
+  {% if is_owner %}<a class="btn" href="{{ url_for('lecture_record', lecture_id=lecture.id) }}">الذهاب للتسجيل</a>{% endif %}
+</section>
+{% else %}
+<article class="card doc">
+  <header class="doc-head">
+    <div class="doc-brand">
+      <span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3.5l2.5 3.5V19a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9L9 6.5V3z"/><path d="M9 3h6"/><path d="M7 14h10"/></svg></span>
+      <span>مِحبرة — ملخص محاضرة</span>
+    </div>
+    <p class="print-only">مِحبرة — ملخص محاضرة</p>
+    <p class="muted">{{ lecture.subject }} · {{ (lecture.processed_at or lecture.created_at).strftime('%Y-%m-%d') }}</p>
+    <div class="row no-print">
+      <button class="btn btn-sm" type="button" data-print>طباعة / حفظ PDF</button>
+      <button class="btn btn-sm btn-ghost" type="button" data-toggle="#transcript">عرض النص الكامل</button>
+      {% if is_owner %}
+        <button class="btn btn-sm btn-ghost" type="button" data-copy="{{ lecture.code }}">نسخ الرمز {{ lecture.code }}</button>
+        <a class="btn btn-sm btn-ghost" href="{{ url_for('lecture_record', lecture_id=lecture.id) }}">إعادة التسجيل</a>
+      {% endif %}
+    </div>
+  </header>
+  <div class="summary-body">{{ lecture.summary|safe }}</div>
+  {% if chunks_view %}
+  <section class="chunks no-print">
+    <h3>ملخصات المقاطع</h3>
+    <p class="muted">الملخص النهائي مبني على هذه المقاطع؛ افتح أي مقطع لمراجعة مصدره.</p>
+    {% for c in chunks_view %}
+    <details class="chunk">
+      <summary>المقطع {{ loop.index }}{% if c.label %} · <span dir="ltr">{{ c.label }}</span>{% endif %}</summary>
+      <div class="summary-body">{{ c.summary|safe }}</div>
+    </details>
+    {% endfor %}
+  </section>
+  {% endif %}
+  <section id="transcript" class="transcript" hidden>
+    <h3>النص الكامل للمحاضرة</h3>
+    <p>{{ lecture.transcript }}</p>
+  </section>
+</article>
+{% endif %}
+{% endblock %}
