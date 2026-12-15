@@ -1,6 +1,6 @@
 # مِحبرة — من صوت المحاضرة إلى ملخص ذكي (واجهة جديدة)
 
-Flask + SQLite + Groq (Whisper large-v3) + Gemini 2.5 Flash. الواجهة: HTML/CSS/JS عربية RTL بهوية أكاديمية جديدة.
+Flask + SQLite + Groq (Whisper large-v3) + Gemini 3.1 Flash-Lite. الواجهة: HTML/CSS/JS عربية RTL بهوية أكاديمية جديدة.
 
 ## الجديد في هذه النسخة
 - واجهة احترافية مُعاد تصميمها بالكامل (خط IBM Plex Sans Arabic، وضع ليلي/نهاري، تصميم متجاوب للجوال).
@@ -46,7 +46,7 @@ git push -u origin main
 
 ## النشر على noconfig (مجاني، بلا بطاقة، والبيانات تبقى)
 1. noconfig.app ← Start building ← قالب Python + Flask (أو استيراد ZIP).
-2. انسخ ملفات المشروع، وضع المفاتيح في Secrets (.env): SECRET_KEY وGROQ_API_KEY وGEMINI_API_KEY، واختيارياً REGISTER_CODE لتقييد إنشاء الحسابات. ملف .env لا يظهر للزوار.
+2. انسخ ملفات المشروع، وضع المفاتيح في Secrets (.env): SECRET_KEY وGROQ_API_KEY وGEMINI_API_KEY، واختيارياً REGISTER_CODE لتقييد إنشاء الحسابات. ملف .env لا يظهر للزوار. ولتقييد المعالجة الصوتية (تفريغ/تلخيص) بحسابات محددة: PROCESS_ALLOWED_EMAILS="a@x.com,b@y.com" (فارغة = متاحة للجميع).
 3. التطبيق يستمع على PORT تلقائياً. قاعدة البيانات تحفظ في مجلد .data الذي يبقى محفوظاً أثناء نوم التطبيق.
 4. التطبيق المجاني ينام بعد 5 دقائق خمول ويصحو في نحو ثانية، وتظهر عليه شارة noconfig صغيرة.
 
