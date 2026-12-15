@@ -51,7 +51,7 @@ db = SQLAlchemy(app)
 
 GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions"
 GEMINI_URL = ("https://generativelanguage.googleapis.com/v1beta/models/"
-              "gemini-2.5-flash:generateContent")
+              "gemini-3.1-flash-lite:generateContent")
 ASSEMBLY_URL = "https://api.assemblyai.com/v2"
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # بدون O/0/I/1 لتفادي اللبس
 MIME_BY_EXT = {"webm": "audio/webm", "mp4": "audio/mp4", "m4a": "audio/mp4",
@@ -59,6 +59,10 @@ MIME_BY_EXT = {"webm": "audio/webm", "mp4": "audio/mp4", "m4a": "audio/mp4",
 
 # ─────────────── حدود الحماية للنسخة المنشورة ───────────────
 REGISTER_CODE = os.environ.get("REGISTER_CODE", "").strip()  # إن ضُبط: يلزم لإنشاء حساب
+# قائمة بريدية مسموح لها بالمعالجة الصوتية (تفريغ/تلخيص). إن ضُبطت: البقية يرون رسالة
+# «غير متاحة» بدل استهلاك حصص المزوّدات. فارغة = المعالجة متاحة لكل الحسابات.
+PROCESS_ALLOWED_EMAILS = {e.strip().lower() for e in
+                          os.environ.get("PROCESS_ALLOWED_EMAILS", "").split(",") if e.strip()}
 MAX_TRANSCRIBE_PER_USER_DAY = int(os.environ.get("MAX_TRANSCRIBE_PER_USER_DAY", "5"))
 MAX_TRANSCRIBE_GLOBAL_DAY = int(os.environ.get("MAX_TRANSCRIBE_GLOBAL_DAY", "60"))
 _code_fails = {}                                    # ip -> أوقات محاولات رمز خاطئة (بالذاكرة)
@@ -601,6 +605,10 @@ def lecture_process(lecture_id):
     lec = own_lecture(lecture_id)
     stage = request.args.get("stage", "transcribe")
     try:
+        if PROCESS_ALLOWED_EMAILS:
+            u = db.session.get(User, session["uid"])
+            if not u or (u.email or "").lower() not in PROCESS_ALLOWED_EMAILS:
+                raise PipelineError("معالجة الصوت غير متاحة حالياً في هذه النسخة التجريبية.", 403)
         if stage == "transcribe":
             f = request.files.get("audio")
             if not f:
